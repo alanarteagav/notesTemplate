@@ -1,0 +1,308 @@
+% ==============================================================================
+% 1. CORE ENCODING & FONTS
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}            % Standard LaTeX font
+%\usepackage{cmbright}          % TWEAK: Uncomment for Sans-Serif math/text
+%\usepackage[sfdefault]{notomath}% TWEAK: Alternative option for Noto Sans
+\usepackage{microtype}          % Improves typography spacing
+
+% ==============================================================================
+% 2. PAGE LAYOUT & SPACING
+% ==============================================================================
+\usepackage[margin=1cm]{geometry} % TWEAK: Adjust page margins here
+\usepackage{multicol}             % Enables multi-column support
+\usepackage{parskip}              % Adds space between paragraphs
+\setlength{\columnsep}{1cm}       % TWEAK: Adjust space between columns
+
+% Header/Section formatting
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection. }{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection. }{0pt}{}
+
+\usepackage{booktabs} % For professional table lines (\toprule, \midrule, \bottomrule)
+\usepackage{array}    % Enhanced column spacing control
+
+% ==============================================================================
+% 3. COLOR DEFINITIONS
+% ==============================================================================
+\usepackage{xcolor}
+
+% --- Code & Syntax Colors ---
+\definecolor{codebg}{HTML}{F8F8F8}         % Code block background
+\definecolor{keywordcolor}{RGB}{0,0,150}    % Core C++ keywords
+\definecolor{stringcolor}{RGB}{0,128,0}     % Strings
+\definecolor{commentcolor}{RGB}{100,100,100}% Comments
+\definecolor{typecolor}{RGB}{139,0,139}     % Types
+\definecolor{numbercolor}{RGB}{128,0,0}     % Numbers
+\definecolor{darkorange}{HTML}{D2691E}      % Headers/Includes
+\definecolor{greeny}{HTML}{16662C}          % Custom type 1
+\definecolor{purpleType}{HTML}{623D91}      % Custom type 2
+\definecolor{funcBlue}{HTML}{00758D}        % Custom functions
+\definecolor{templateBlue}{HTML}{4287F5}    % Templates
+\definecolor{salmon}{HTML}{D1533D}          % Syntax highlight
+\definecolor{cppBlue}{HTML}{4861AB}          % C++ inline tag color
+\definecolor{mygray}{gray}{0.4}
+
+% --- Environment & Theorem Colors ---
+\definecolor{noteYellow}{RGB}{173, 129, 9}
+\definecolor{moss}{RGB}{42,120,107}
+\definecolor{linkblue}{RGB}{42,115,120}
+\definecolor{lemmaGreen}{RGB}{39, 82, 50}
+\definecolor{theoremBlue}{RGB}{42, 65, 120}
+\definecolor{corollaryBlue}{RGB}{43, 77, 158}
+\definecolor{resultsBlue}{RGB}{77, 110, 189}
+\definecolor{calloutbg}{HTML}{EDEDED}       % Callout box background
+
+% ==============================================================================
+% 4. MATH & ALGORITHMS
+% ==============================================================================
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage[linesnumbered,lined,boxed,commentsnumbered]{algorithm2e}
+
+% ==============================================================================
+% 5. GRAPHICS, BOXES & HIGHLIGHTING
+% ==============================================================================
+\usepackage{tikz}
+\usetikzlibrary{shapes.misc}
+\usepackage{tcolorbox}
+\tcbuselibrary{minted, listings, skins, breakable}
+\usepackage{framed}
+\usepackage{emoji}
+
+
+% ==============================================================================
+% 6. CODE LISTINGS CONFIGURATION
+% ==============================================================================
+\usepackage{listings}
+\usepackage{lstautogobble}
+
+% Custom C++ Style
+\lstdefinestyle{customcpp}{
+    basicstyle=\ttfamily,
+    commentstyle=\color{commentcolor}\itshape,
+    stringstyle=\color{darkorange},
+    numberstyle=\tiny\color{numbercolor},
+    language=C++,
+    morekeywords={nullptr, size_t, uint32_t, int64_t, cout, cin},
+    keywordstyle=\color{keywordcolor}\bfseries,
+    morekeywords={[2]@invariant,type1,type2,type,keyType,valueType},
+    keywordstyle={[2]\color{greeny}}, 
+    morekeywords={[3]@invariant,size,make_pair,tie,empty,at,begin,back,front,end,push_back,pop_back,top,push,pop,count,find,insert,erase,clear,unite,find,resize,push_front,pop_front,substr,begin,end},
+    keywordstyle={[3]\color{funcBlue}}, 
+    morekeywords={[4]@invariant,n,defaultValue,item1,item2,item3,value,index,value1,value2,key,pairValue,pos,len,comp},
+    keywordstyle={[4]\color{purpleType}}, 
+    numbers=left,
+    numbersep=6pt,
+    stepnumber=1,
+    showstringspaces=false,
+    breaklines=true,
+    tabsize=4,
+    captionpos=b
+}
+
+% --- Custom Code Box Environments ---
+% Listings-based code snippet
+\newtcblisting{codesnippet}{
+  listing only,
+  listing options={
+    columns=fullflexible,
+    language=c++,
+    style=customcpp,
+    autogobble=true,
+  },
+  colback=codebg,
+  colframe=codebg,
+  boxrule=0pt,
+  arc=4pt,
+  left=10pt, right=10pt,
+  top=2pt, bottom=2pt,
+  breakable,
+}
+
+% Minted-based code snippet (Requires -shell-escape flag during compilation)
+\newtcblisting{ucodesnippet}{
+  listing engine=minted,
+  listing only,
+  minted language=c++,
+  minted options={
+    autogobble,
+    numbers=none,
+    fontsize=\small,
+  },
+  colback=codebg,
+  colframe=codebg,
+  boxrule=0pt,
+  arc=4pt,
+  left=10pt, right=10pt,
+  top=3pt, bottom=3pt,
+  breakable,
+}
+
+% Callout Box Environment
+\newtcolorbox{callout}[1][\emoji{bulb}]{
+  colback=calloutbg, colframe=calloutbg,
+  boxrule=0pt, arc=4pt,
+  left=14pt, right=14pt, top=8pt, bottom=8pt,
+  breakable,
+  before upper={\makebox[1.4em][l]{#1}\hspace{4pt}},
+}
+
+% ==============================================================================
+% 7. CUSTOM MACROS & COMMANDS
+% ==============================================================================
+% Text and Code Formatting Macros
+\newcommand{\keyword}[1]{{\textcolor{red}{#1}}}
+\newcommand{\header}[1]{\textbf{#1}}
+\newcommand{\colGreen}[1]{\textcolor{greeny}{#1}}
+\newcommand{\colType}[1]{\textcolor{purpleType}{#1}}
+\newcommand{\colFunc}[1]{\textcolor{funcBlue}{#1}}
+
+\newcommand{\importPackage}[1]{\textcolor{darkorange}{\texttt{\#include <{#1}>}}}
+\newcommand{\templateInfo}[1]{\textcolor{templateBlue}{\texttt{#1}}}
+\newcommand{\syntaxHighlight}[1]{\textcolor{salmon}{\texttt{#1}}}
+\newcommand{\hcpp}[1]{\textcolor{cppBlue}{\texttt{#1}}}
+
+% Inline Code Command
+\newcommand{\code}[1]{\lstinline[columns=fullflexible,language=c++,style=customcpp]#1}
+
+% Rounded Inline Code Chip
+\setlength{\fboxsep}{3pt} 
+\newcommand{\codex}[1]{%
+  \tikz[baseline=(t.base)]{
+    \node[
+      rounded corners=2pt,
+      fill=codebg,
+      inner sep=3pt,
+      outer sep=0pt
+    ] (t) {\texttt{\color{cppBlue}#1}};
+  }%
+}
+
+% ==============================================================================
+% 8. THEOREMS, DEFINITIONS & CALLOUT-STYLE BOXES
+% ==============================================================================
+\usepackage{enumitem}
+
+% --- Generic Callout Style for Theorems ---
+\tcbset{
+  formalbox/.style={
+    colback=#1!6!white,       % Light pastel background tint
+    colframe=#1,              % Accent line color
+    coltitle=#1,              % Force title text to use the block color (fixes white text)
+    boxrule=0pt,
+    leftrule=3.5pt,           % Left border line thickness
+    arc=4pt,                  % Rounded corners
+    left=10pt, right=10pt,
+    top=8pt, bottom=8pt,
+    breakable,                % Multi-page support
+  }
+}
+
+% --- Helper Macro to Define Formal Environments ---
+\newcommand{\declareformalbox}[3]{% #1 = Env Name, #2 = Display Label, #3 = Color
+  \newtcolorbox[auto counter, number within=chapter]{#1}[1][]{%
+    formalbox={#3},
+    title={\textbf{#2~\csname the#1\endcsname}\ifstrempty{##1}{}{: \textbf{##1}}},
+    fonttitle=\bfseries,
+    detach title,
+    before upper={\tcbtitle\par\vspace{4pt}\noindent},
+  }%
+}
+
+% --- Environment Definitions ---
+\declareformalbox{definition}{Definition}{darkgray}
+\declareformalbox{theorem}{Theorem}{theoremBlue}
+\declareformalbox{lemma}{Lemma}{lemmaGreen}
+\declareformalbox{corollary}{Corollary}{corollaryBlue}
+\declareformalbox{result}{Result}{resultsBlue}
+\declareformalbox{note}{Note}{noteYellow}
+\declareformalbox{hypothesis}{Hypothesis}{mygray}
+
+
+
+% ==============================================================================
+% 9. HYPERLINKS & CROSS-REFERENCING
+% ==============================================================================
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={resultsBlue}, 
+  citecolor={resultsBlue}, 
+  urlcolor={resultsBlue}
+}
+
+\usepackage{cleveref}
+\crefname{chapter}{Chapter}{Chapters}
+\crefname{section}{Section}{Sections}
+\crefname{subsection}{Subsection}{Subsections}
+\crefname{definition}{Definition}{Definitions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{algorithm}{Algorithm}{Algorithms}
+
+
+% ==============================================================================
+% PAPER / CITATION CALLOUT
+% ==============================================================================
+\definecolor{paperPurple}{HTML}{46AFCF}
+
+% Usage: \begin{paper}{Title}{Authors (Year)}[URL] ... \end{paper}
+\NewDocumentEnvironment{paper}{m m o}{%
+  \tcolorbox[
+    formalbox={paperPurple},
+    coltitle=paperPurple,
+    fonttitle=\bfseries\sffamily,
+    fontupper=\sffamily,
+    title={%
+      #1%
+      \ifstrempty{#2}{}{ \newline {\normalfont\sffamily\small #2}}%
+      \IfValueT{#3}{%
+        \newline
+        \hfill\href{#3}{\footnotesize\sffamily \texttt{#3} }%
+      }%
+    },
+    detach title,
+    before upper={\tcbtitle\par\vspace{4pt}\noindent},
+  ]%
+}{%
+  \endtcolorbox
+}
+
+% ==============================================================================
+% 12. MODERN ROUNDED TABLE CARDS
+% ==============================================================================
+\usepackage{booktabs}           % Modern horizontal lines
+\usepackage{tabularx}           % Flexible auto-sizing table columns
+\tcbuselibrary{skins}           % Required for frame options and rounded corners
+
+% NOTE: Ensure Section 3 loads xcolor with table support:
+% \usepackage[table]{xcolor}
+
+% --- Custom Colors ---
+\definecolor{tblHeader}{HTML}{4861AB}       % Deep header accent (cppBlue)
+\definecolor{tblCardBg}{HTML}{F6F8FA}       % Non-white subtle card background
+\definecolor{tblAltRow}{HTML}{EAEEF3}       % Soft alternating row tint
+\definecolor{tblBorder}{HTML}{D1D5DB}       % Light card outline
+
+% --- Rounded Card Environment ---
+\newtcolorbox{tablecard}[1]{
+  enhanced,
+  colback=tblCardBg,
+  colframe=tblBorder,
+  boxrule=0.8pt,
+  arc=6pt,
+  left=8pt, right=8pt, top=8pt, bottom=8pt,
+  title={\textbf{\textcolor{tblHeader}{#1}}},
+  detach title,
+  before upper={\tcbtitle\par\vspace{6pt}\noindent},
+  after upper={\par},
+}
+
+% --- Table Header Helper Macro ---
+\newcommand{\thd}[1]{\textcolor{white}{\textbf{#1}}}

@@ -1,0 +1,146 @@
+\chapter{code \emoji{brick}}
+
+\section{fundamental types}
+
+\begin{itemize}
+    \item Boolean types \\
+        \codex{bool}
+
+    \item Char types \\
+        \codex{char, unsigned char}
+
+    \item Signed integer types \\
+        \codex{char, short, int, long, long long}
+
+    \item Floating point number types \\
+        \codex{float, double, long double}
+
+    \item String type \\
+        \codex{string}
+
+    \item Special types \\
+        \codex{size\_t, nullptr, void}
+\end{itemize}
+
+\section{type literals}
+
+
+\begin{itemize}
+
+    \item Boolean literals
+
+        \begin{ucodesnippet}
+        true, false
+        \end{ucodesnippet}
+
+    \item Integer literals
+
+        \begin{ucodesnippet}
+        42 // integer
+        42u // unsigned
+        42l // long
+        42ll // long long
+        42ul // unsigned long
+        42ull // unsigned long long
+        \end{ucodesnippet}
+
+    \item Floating point literals
+
+        \begin{ucodesnippet}
+        3.14 // double
+        3.14f // float
+        3.14l // long double
+        \end{ucodesnippet}
+
+    \item Character literals
+
+        \begin{ucodesnippet}
+        'a' // char
+        u8'a' // UTF-8 character
+        \end{ucodesnippet}
+
+    \item String literals
+
+        \begin{ucodesnippet}
+        "hello" // string literal
+        u8"hello" // UTF-8 string literal
+        \end{ucodesnippet}
+
+    \item Pointer literals
+
+        \begin{ucodesnippet}
+        nullptr // null pointer literal
+        \end{ucodesnippet}
+
+\end{itemize}
+
+
+\section{Casting \& conversion}
+
+Casting allows to safely convert one type of data to another type.
+
+There are implicit type conversion (automatic), and explicit type conversion (casting, manual).
+
+\subsection{Implicit type conversion}
+
+Implicit conversion may truncate a value (e.g. \codex{int num = 9.99;}).
+
+\subsection{Explicit type conversion}
+
+You can use \textit{C-style cast} syntax in C++. For example: \codex{(double)num1}.
+
+The syntax is as follows:
+
+\begin{ucodesnippet}
+(type)var;
+\end{ucodesnippet}
+
+as in the following example:
+
+\begin{ucodesnippet}
+char c = 'a';
+int x = (int)c;
+cout << x << endl; // prints 97
+\end{ucodesnippet}
+
+
+\section{Type inference}
+
+The \codex{auto} keyword instructs the compiler to deduce the type of a variable from the value used to initialise it.
+
+\begin{ucodesnippet}
+
+auto x = 42; // deduced as int
+auto y = 3.14; // deduced as double
+auto z = 'A'; // deduced as char;
+
+\end{ucodesnippet}
+
+\textit{todo: \codex{decltype}}
+
+\section{Numeric - string conversion}
+
+From numbers to strings, we use the \codex{to\_string()} built-in function:
+
+\begin{ucodesnippet}
+
+int num = 42;
+double doubleNum = 42.1;
+
+string converted = to_string(num);
+converted = to_string(doubleNum);
+
+\end{ucodesnippet}
+
+For the other way around, there are several \textbf{string to numeric value functions}:
+
+\begin{ucodesnippet}
+
+string numberString = "343.343";
+int intValue = stoi(numberString);
+int floatValue = stof(numberString);
+
+\end{ucodesnippet}
+
+The complete list of such functions is:
+

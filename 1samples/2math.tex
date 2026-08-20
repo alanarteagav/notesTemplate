@@ -1,0 +1,65 @@
+\chapter{math}
+
+\begin{theorem}[Cauchy-Schwarz Inequality]
+For all vectors $u$ and $v$ of an inner product space, it holds that:
+\[
+|\langle u, v \rangle|^2 \le \langle u, u \rangle \cdot \langle v, v \rangle
+\]
+\end{theorem}
+
+\begin{definition}[Vector Space]
+A \textbf{vector space} over a field $\mathbb{F}$ is a set $V$ equipped with two operations satisfying eight axioms. For any vectors $u, v \in V$ and scalars $a, b \in \mathbb{F}$:
+\[
+a(u + v) = au + av \quad \text{and} \quad (a + b)u = au + bu
+\]
+\end{definition}
+
+\begin{theorem}[Fundamental Theorem of Calculus]
+If $f$ is continuous on $[a, b]$ and $F$ is an antiderivative of $f$ on $[a, b]$, then:
+\[
+\int_{a}^{b} f(x) \, dx = F(b) - F(a) = \left[ F(x) \right]_{a}^{b}
+\]
+\end{theorem}
+
+\begin{lemma}[Matrix Diagonalization Criterion]
+An $n \times n$ matrix $A$ over $\mathbb{C}$ is diagonalizable if and only if it has $n$ linearly independent eigenvectors. That is, there exists an invertible matrix $P$ such that:
+\[
+P^{-1} A P = \begin{pmatrix} 
+\lambda_1 & 0 & \cdots & 0 \\ 
+0 & \lambda_2 & \cdots & 0 \\ 
+\vdots & \vdots & \ddots & \vdots \\ 
+0 & 0 & \cdots & \lambda_n 
+\end{pmatrix}
+\]
+\end{lemma}
+
+\begin{corollary}[First Isomorphism Theorem]
+Let $\phi: G \to H$ be a group homomorphism. Then the kernel $\ker(\phi)$ is a normal subgroup of $G$, and:
+\[
+G / \ker(\phi) \cong \text{Im}(\phi)
+\]
+\end{corollary}
+
+\begin{result}[Central Limit Theorem]
+Let $X_1, X_2, \dots, X_n$ be an i.i.d. sequence of random variables with $\mathbb{E}[X_i] = \mu$ and $\text{Var}(X_i) = \sigma^2 < \infty$. As $n \to \infty$, the sample mean $\bar{X}_n$ converges in distribution:
+\[
+\sqrt{n} \left( \bar{X}_n - \mu \right) \xrightarrow{d} \mathcal{N}\left(0, \sigma^2\right)
+\]
+\end{result}
+
+\begin{note}[Piecewise Definitions]
+The absolute value function $|\cdot| : \mathbb{R} \to \mathbb{R}$ is defined using a piecewise expression:
+\[
+|x| = \begin{cases} 
+x & \text{if } x \ge 0 \\ 
+-x & \text{if } x < 0 
+\end{cases}
+\]
+\end{note}
+
+\begin{hypothesis}[$\mathcal{P}$ vs $\mathcal{NP}$ Inclusion]
+It is hypothesized that the class of polynomial-time solvable problems is a strict subset of nondeterministic polynomial-time problems:
+\[
+\mathcal{P} \subsetneq \mathcal{NP} \subseteq \mathcal{EXPTIME}
+\]
+\end{hypothesis}

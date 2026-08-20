@@ -1,0 +1,85 @@
+\chapter{tables}
+
+% ------------------------------------------------------------------------------
+% TABLE 1: Complexity Table
+% ------------------------------------------------------------------------------
+\begin{center}
+\renewcommand{\arraystretch}{1.2} % Improves row vertical padding
+\begin{tabular}{l l} 
+    \toprule
+    \multicolumn{2}{c}{\textbf{Expected Complexities}} \\
+    \midrule
+    \textbf{Expected Complexity} & \textbf{Input Size (decimal)} \\ 
+    \midrule 
+    $O(n!)$           & $\leq 10$ \\
+    $O(n)$            & $\leq 15$ \\ 
+    $O(2^n)$          & $\leq 20$ \\ 
+    $O(n^3)$          & $\leq 500$ \\ 
+    $O(n^2)$          & $\leq 10^4 \; (10,000)$ \\
+    $O(n\log n)$      & $\leq 10^6 \; (1,000,000)$ \textcolor{salmon}{[I/O bottleneck]} \\
+    $O(n)$            & $\leq 10^7 \; (10,000,000)$ \\
+    $O(\sqrt{n})$     & $\leq 10^9 \; (1,000,000,000)$ \\
+    $O(\log n), O(1)$ & $\geq 10^9$ \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+\subsection{Memory Constraints}
+We present a table with the memory constraints for common numeric types.
+
+% ------------------------------------------------------------------------------
+% TABLE 2: Numeric Ranges Table
+% ------------------------------------------------------------------------------
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{r c r l l} 
+    \toprule
+    \multicolumn{5}{c}{\textbf{Numeric Range Table}} \\
+    \midrule
+    \textbf{Type} & \textbf{Bytes (Bits)} & \textbf{Min} & \textbf{Max} & \textbf{Po10} \\ 
+    \midrule 
+    \code|bool|           & 1 (8)   & \code|false|   & \code|true|    & \\
+    \code|char|           & 1 (8)   & -128           & 127            & $\sim 10^2$ \\ 
+    \code|unsigned char|  & 1 (8)   & 0              & 255            & $\sim 10^2$ \\ 
+    \code|short|          & 2 (16)  & -32,768        & 32,767         & $\sim 10^4$ \\ 
+    \code|unsigned short| & 2 (16)  & 0              & 65,535         & $\sim 10^4$ \\ 
+    \code|int|            & 4 (32)  & -2,147,483,648 & 2,147,483,647  & $\sim 10^9$ \\ 
+    \code|unsigned int|   & 4 (32)  & 0              & 4,294,967,295  & $\sim 10^9$ \\ 
+    (ILP32) \code|long|   & 4 (32)  & -2,147,483,648 & 2,147,483,647  & $\sim 10^9$ \\ 
+    (ILP64) \code|long|   & 8 (64)  & $\sim -9 \times 10^{18}$ & $\sim 9 \times 10^{18}$ & $\sim 10^{18}$ \\ 
+    \code|long long|      & 8 (64)  & $\sim -9 \times 10^{18}$ & $\sim 9 \times 10^{18}$ & $\sim 10^{18}$ \\ 
+    \code|unsigned long long| & 8 (64) & 0            & $\sim 18 \times 10^{18}$ & $\sim 10^{19}$ \\ 
+    \code|float|          & 4 (32)  & $\sim -3.4 \times 10^{38}$ & $\sim 3.4 \times 10^{38}$ & $\sim 10^{38}$ \\ 
+    \code|double|         & 8 (64)  & $\sim -1.7 \times 10^{308}$ & $\sim 1.7 \times 10^{308}$ & $\sim 10^{308}$ \\ 
+    \code|long double|*   & 16 (128)& $\sim -1.2 \times 10^{4932}$ & $\sim 1.2 \times 10^{4932}$ & $\sim 10^{4932}$ \\ 
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+% ------------------------------------------------------------------------------
+% TABLE 3: Fixed Width Numeric Types Table
+% ------------------------------------------------------------------------------
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{r c r l l} 
+    \toprule
+    \multicolumn{5}{c}{\textbf{Fixed Width Numeric Types}} \\
+    \midrule
+    \textbf{Type} & \textbf{Bytes (Bits)} & \textbf{Min} & \textbf{Max} & \textbf{Po10} \\ 
+    \midrule 
+    \code|int8_t|   & 1 (8)  & -128           & 127            & $\sim 10^2$ \\ 
+    \code|uint8_t|  & 1 (8)  & 0              & 255            & $\sim 10^2$ \\ 
+    \code|int16_t|  & 2 (16) & -32,768        & 32,767         & $\sim 10^4$ \\ 
+    \code|uint16_t| & 2 (16) & 0              & 65,535         & $\sim 10^4$ \\ 
+    \code|int32_t|  & 4 (32) & -2,147,483,648 & 2,147,483,647  & $\sim 10^9$ \\ 
+    \code|uint32_t| & 4 (32) & 0              & 4,294,967,295  & $\sim 10^9$ \\ 
+    \code|int64_t|  & 8 (64) & $\sim -9 \times 10^{18}$ & $\sim 9 \times 10^{18}$ & $\sim 10^{18}$ \\ 
+    \code|uint64_t| & 8 (64) & 0              & $\sim 18 \times 10^{18}$ & $\sim 10^{19}$ \\ 
+    \bottomrule
+\end{tabular}
+\end{center}
+

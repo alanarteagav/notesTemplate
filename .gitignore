@@ -1,0 +1,9 @@
+*.listing
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.minted
+*_minted
+*.toc
+*.pdf
