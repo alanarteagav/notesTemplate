@@ -1,0 +1,134 @@
+\section{Text and Math}
+
+Body text in IBM Plex Serif with inline math $f(x) = \int_0^x e^{-t^2}\,dt$, 
+Greek letters $\alpha, \beta, \Gamma, \varepsilon$, and symbols such as 
+$\mathbb{R}$, $\mathcal{O}(n \log n)$, $\mathfrak{S}_n$, $\forall x \in A$.
+
+Also testing the \textit{italics}, and \textbf{bolds}.
+
+\begin{align}
+  \sum_{k=1}^{n} k &= \frac{n(n+1)}{2}, \label{eq:gauss} \\
+  \lVert x \rVert_2 &= \sqrt{\textstyle\sum_i x_i^2}.
+\end{align}
+
+\[
+  A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}, \qquad
+  |x| = \begin{cases} x & x \ge 0 \\ -x & x < 0 \end{cases}
+\]
+
+See \cref{eq:gauss} and the list below:
+\begin{enumerate}[label=(\alph*)]
+  \item First item
+  \item Second item with $\sqrt{2}$
+\end{enumerate}
+
+\section{Theorem-like Environments}
+
+\begin{definition}[Group]\label{def:group}
+A \emph{group} is a set $G$ with an operation $\cdot$ that is associative, 
+has an identity, and admits inverses.
+\end{definition}
+
+\begin{theorem}[Lagrange]\label{thm:lagrange}
+If $H \le G$ and $G$ is finite, then $|H|$ divides $|G|$.
+\end{theorem}
+
+\begin{proof}
+The cosets of $H$ partition $G$ and all have size $|H|$.
+\end{proof}
+
+\begin{lemma}\label{lem:aux}
+Every subgroup of a cyclic group is cyclic.
+\end{lemma}
+
+\begin{corollary}\label{cor:prime}
+Every group of prime order is cyclic.
+\end{corollary}
+
+\begin{proposition}\label{prop:res}
+Let $f$ be continuous on $[a,b]$. Then $f$ is bounded.
+\end{proposition}
+
+\begin{hypothesis}\label{hyp:one}
+The input distribution is i.i.d.
+\end{hypothesis}
+
+\begin{example}
+The integers $\mathbb{Z}$ under addition form a group.
+\end{example}
+
+\begin{remark}
+This remark is unnumbered.
+\end{remark}
+
+Cross-references: \cref{def:group}, \cref{thm:lagrange}, \cref{lem:aux}, 
+\cref{cor:prime}, \cref{prop:res}, \cref{hyp:one}, and 
+\cref{thm:lagrange,lem:aux} together.
+
+\section{Algorithms}
+
+\begin{algorithm}[H]
+\caption{Binary Search}\label{alg:bs}
+\KwIn{Sorted array $A[1..n]$, target $x$}
+\KwOut{Index of $x$ in $A$, or $-1$}
+$lo \gets 1$; $hi \gets n$\;
+\While{$lo \le hi$}{
+  $mid \gets \lfloor (lo + hi)/2 \rfloor$\; \tcp{midpoint}
+  \uIf{$A[mid] = x$}{\Return $mid$\;}
+  \uElseIf{$A[mid] < x$}{$lo \gets mid + 1$\;}
+  \Else{$hi \gets mid - 1$\;}
+}
+\Return $-1$\;
+\end{algorithm}
+
+\Cref{alg:bs} runs in $\mathcal{O}(\log n)$ time.
+
+\section{Code}
+
+The preamble has no code-listing package at the moment, so this uses plain 
+\verb|verbatim|:
+
+\begin{verbatim}
+#include <iostream>
+int main() {
+    std::cout << "Hello, world\n";   // monospaced
+    return 0;
+}
+\end{verbatim}
+
+Inline: \texttt{std::vector<int>} and \verb|a[i] += 1;|.
+
+\section{Columns, Table, and TikZ}
+
+\begin{multicols}{2}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod 
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, 
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo 
+consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse 
+cillum dolore eu fugiat nulla pariatur.
+\end{multicols}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcr}
+\toprule
+Name & Type & Value \\
+\midrule
+Alpha & int & 1 \\
+Beta  & float & 2.5 \\
+\bottomrule
+\end{tabular}
+\caption{A booktabs table.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[draw, rounded corners, fill=blue!10] (a) at (0,0) {Node A};
+  \node[draw, diamond, fill=green!10] (b) at (3,0) {B};
+  \node[draw, rectangle, fill=orange!10] (c) at (6,0) {Node C};
+  \draw[->] (a) -- (b);
+  \draw[->] (b) -- (c);
+\end{tikzpicture}
+\caption{A small TikZ diagram.}
+\end{figure}

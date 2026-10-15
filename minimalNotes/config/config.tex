@@ -1,0 +1,103 @@
+% ==============================================================================
+% FONTS (compile with LuaLaTeX or XeLaTeX)
+% ==============================================================================
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage[serif=true]{plex-otf}
+\setmathfont{IBM Plex Math}
+\setmathrm{IBM Plex Serif Var}
+%\setmathbf{IBM Plex Serif Var}[BoldFont={IBM Plex Serif Var Bold}]
+\usepackage{microtype}
+
+% ==============================================================================
+% LAYOUT
+% ==============================================================================
+\usepackage[margin=2cm]{geometry}
+\usepackage{parskip}
+\usepackage{multicol}
+\setlength{\columnsep}{1cm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+
+% ==============================================================================
+% GRAPHICS
+% ==============================================================================
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, shapes.misc}
+
+% ==============================================================================
+% THEOREM-LIKE ENVIRONMENTS
+% ==============================================================================
+% ==============================================================================
+% COLOURED THEOREM-LIKE ENVIRONMENTS
+% ==============================================================================
+\usepackage{amsthm}
+
+% --- Palette A: your original colours -----------------------------------------
+% \definecolor{thmTheorem}{RGB}{42,65,120}
+% \definecolor{thmLemma}{RGB}{39,82,50}
+% \definecolor{thmCorollary}{RGB}{43,77,158}
+% \definecolor{thmProposition}{RGB}{77,110,189}
+% \definecolor{thmDefinition}{gray}{0.25}
+% \definecolor{thmHypothesis}{gray}{0.4}
+% \definecolor{thmRemark}{RGB}{173,129,9}
+
+% --- Palette B: colour-blind-safe (Paul Tol "muted", darkened for text) ------
+% \definecolor{thmTheorem}{HTML}{332288}     % indigo
+% \definecolor{thmLemma}{HTML}{117733}       % green
+% \definecolor{thmCorollary}{HTML}{1F7A6E}   % teal
+% \definecolor{thmProposition}{HTML}{882255} % wine
+% \definecolor{thmDefinition}{gray}{0.25}    % dark grey
+% \definecolor{thmHypothesis}{HTML}{AA4499}  % purple
+% \definecolor{thmRemark}{HTML}{B3541E}      % burnt orange
+
+% --- Palette C: derived from the code-highlighting theme ----------------------
+\definecolor{thmTheorem}{HTML}{4A4AB8}      % keywords   (indigo)
+\definecolor{thmLemma}{HTML}{1A67A0}        % commands   (blue)
+\definecolor{thmCorollary}{HTML}{2D7068}    % types      (teal)
+\definecolor{thmProposition}{HTML}{3F6B2E}  % strings    (green)
+\definecolor{thmDefinition}{HTML}{5A5A5A}   % comments   (grey)
+\definecolor{thmHypothesis}{HTML}{A3461A}   % numbers    (burnt orange)
+\definecolor{thmRemark}{HTML}{7A6212}       % attributes (olive gold)
+
+% --- Helper: \defthmstyle{name}{colour}{body font} ----------------------------
+\newcommand{\defthmstyle}[3]{%
+  \newtheoremstyle{#1}{}{}{#3}{0pt}{\bfseries\color{#2}}{.}{0.5em}{}}
+
+\defthmstyle{sTheorem}{thmTheorem}{\itshape}
+\defthmstyle{sLemma}{thmLemma}{\itshape}
+\defthmstyle{sCorollary}{thmCorollary}{\itshape}
+\defthmstyle{sProposition}{thmProposition}{\itshape}
+\defthmstyle{sDefinition}{thmDefinition}{\normalfont}
+\defthmstyle{sHypothesis}{thmHypothesis}{\normalfont}
+\defthmstyle{sRemark}{thmRemark}{\normalfont}
+
+% --- Environments --------------------------------------------------------------
+\theoremstyle{sTheorem}     \newtheorem{theorem}{Theorem}[section]
+\theoremstyle{sLemma}       \newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{sCorollary}   \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{sProposition} \newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{sDefinition}  \newtheorem{definition}[theorem]{Definition}
+                            \newtheorem{example}[theorem]{Example}
+\theoremstyle{sHypothesis}  \newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{sRemark}      \newtheorem*{remark}{Remark}
+
+% ==============================================================================
+% ALGORITHMS
+% ==============================================================================
+\usepackage[linesnumbered,lined,boxed,commentsnumbered]{algorithm2e}
+
+% ==============================================================================
+% HYPERLINKS & CROSS-REFERENCES (keep these last)
+% ==============================================================================
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+\usepackage[capitalise]{cleveref}
